@@ -1,0 +1,102 @@
+---
+import { Menu, Network } from 'lucide-react';
+import { withBase } from '../utils/path';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  subnavTitle?: string;
+  activePath?: string;
+}
+
+const {
+  title = 'Homelab Roadmap',
+  description = 'Community-built paths for safer, maintainable homelabs.',
+  subnavTitle = 'Homelab Roadmap',
+  activePath = Astro.url.pathname,
+} = Astro.props;
+
+const fullTitle = title === 'Homelab Roadmap' ? title : `${title} — Homelab Roadmap`;
+const nav = [
+  { href: '/roadmaps/foundation', label: 'Roadmap' },
+  { href: '/journeys', label: 'Journeys' },
+  { href: '/contribute', label: 'Contribute' },
+  { href: '/about', label: 'About' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="global-nav">
+      <div class="container nav-inner">
+        <a class="brand" href={withBase('/')} aria-label="Homelab Roadmap home">
+          <Network className="brand-mark" strokeWidth={1.8} aria-hidden="true" />
+          <span>Homelab Roadmap</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          {nav.map((item) => <a href={withBase(item.href)} aria-current={activePath.endsWith(item.href) || activePath.includes(`${item.href}/`) ? 'page' : undefined}>{item.label}</a>)}
+        </nav>
+        <a class="mobile-nav" href={withBase('/contribute')} aria-label="Open contribution page">
+          <Menu size={19} stroke-width={1.8} aria-hidden="true" />
+        </a>
+      </div>
+    </header>
+    <div class="sub-nav">
+      <div class="container sub-nav-inner">
+        <a class="sub-nav-title" href={withBase('/roadmaps/foundation')}>{subnavTitle}</a>
+        <div class="sub-nav-actions">
+          <a href={withBase('/journeys')}>Community journeys</a>
+          <a href={withBase('/contribute')} class="button button-primary button-small">Contribute</a>
+        </div>
+      </div>
+    </div>
+    <main id="main-content"><slot /></main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p class="footer-title">Homelab Roadmap</p>
+            <p>Community-built paths to help you build, operate and share a homelab that is useful, recoverable and yours.</p>
+          </div>
+          <div>
+            <p class="footer-title">Explore</p>
+            <ul class="footer-list">
+              <li><a href={withBase('/roadmaps/foundation')}>Foundation roadmap</a></li>
+              <li><a href={withBase('/journeys')}>Community journeys</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-title">Participate</p>
+            <ul class="footer-list">
+              <li><a href={withBase('/contribute')}>Contribution guide</a></li>
+              <li><a href={withBase('/contribute#links')}>Link policy</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-title">Project</p>
+            <ul class="footer-list">
+              <li><a href={withBase('/about')}>About and governance</a></li>
+              <li><a href="https://github.com/dinhkarate/homelab-roadmap" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <span>Open source. Content intended for CC BY-SA 4.0 licensing.</span>
+          <span>Built carefully, one recoverable service at a time.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

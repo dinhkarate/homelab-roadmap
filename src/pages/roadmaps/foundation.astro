@@ -1,0 +1,33 @@
+---
+import { ArrowDown, CircleCheck, MousePointerClick } from 'lucide-react';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RoadmapExplorer from '../../components/RoadmapExplorer';
+import { phases, roadmapNodes } from '../../data/roadmap';
+import { basePath, withBase } from '../../utils/path';
+---
+
+<BaseLayout title="Homelab Foundation Roadmap" description="A goal-first roadmap to build, secure, recover and operate your first homelab." subnavTitle="Homelab Foundation">
+  <header class="roadmap-hero">
+    <div class="container">
+      <p class="eyebrow">The canonical starting path</p>
+      <h1 class="display">From first host<br />to confident operator.</h1>
+      <p class="lead">Follow the dependency path, choose tools by trade-off and prove each milestone with a concrete definition of done.</p>
+      <div class="roadmap-intro-actions">
+        <a class="button button-primary" href={withBase('/roadmaps/foundation#intent')}>Begin with intent <ArrowDown size={18} aria-hidden="true" /></a>
+        <span><MousePointerClick size={17} aria-hidden="true" /> Open a step for context</span>
+        <span><CircleCheck size={17} aria-hidden="true" /> Check it off when verified</span>
+      </div>
+    </div>
+  </header>
+  <RoadmapExplorer phases={phases} nodes={roadmapNodes} basePath={basePath} client:load />
+  <style>
+    .roadmap-hero { padding: 104px 0 96px; text-align: center; background: #f5f5f7; }
+    .roadmap-hero .lead { max-width: 850px; }
+    .roadmap-intro-actions { margin-top: 34px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 20px; color: #6e6e73; font-size: 14px; }
+    .roadmap-intro-actions > span { display: inline-flex; align-items: center; gap: 6px; }
+    @media (max-width: 640px) {
+      .roadmap-hero { padding: 68px 0 60px; }
+      .roadmap-intro-actions { flex-direction: column; }
+    }
+  </style>
+</BaseLayout>

@@ -1,0 +1,63 @@
+name: Submit a Community Journey
+description: Share a real homelab path with constraints, failures and lessons.
+title: "[Journey]: "
+labels: [community-journey, needs-review]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Journey title
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal and starting skill level
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Budget, hardware, power, noise, space and network constraints
+    validations:
+      required: true
+  - type: textarea
+    id: path
+    attributes:
+      label: Steps taken, in order
+    validations:
+      required: true
+  - type: textarea
+    id: recovery
+    attributes:
+      label: Backup, restore and security approach
+    validations:
+      required: true
+  - type: textarea
+    id: failures
+    attributes:
+      label: What failed and what changed afterward?
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Website, blog, video or source repository
+      description: Personal links are welcome. No affiliate or shortened links in the MVP.
+  - type: textarea
+    id: disclosure
+    attributes:
+      label: Vendor, sponsorship and AI-assistance disclosure
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Publication checks
+      options:
+        - label: I removed active credentials and sensitive network details.
+          required: true
+        - label: This journey is based on a lab I built or operated.
+          required: true
+        - label: I allow this contribution to be published under the project content license.
+          required: true

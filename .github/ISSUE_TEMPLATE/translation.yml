@@ -1,0 +1,24 @@
+name: Propose a translation
+description: Translate stable canonical content while preserving topic IDs.
+title: "[Translation]: "
+labels: [translation, needs-triage]
+body:
+  - type: input
+    id: locale
+    attributes:
+      label: Target locale
+      placeholder: vi-VN
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Content scope
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: Language and technical review plan
+    validations:
+      required: true

@@ -1,0 +1,22 @@
+---
+import { ArrowRight, Cpu, Gauge, WalletCards } from 'lucide-react';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { journeys } from '../../data/journeys';
+import { withBase } from '../../utils/path';
+---
+<BaseLayout title="Community Journeys" description="Real homelab paths with honest constraints, costs, failures and lessons." subnavTitle="Community Journeys">
+  <header class="journeys-hero"><div class="container"><p class="eyebrow">Learn from the path, not just the rack</p><h1 class="display">Real constraints.<br />Honest trade-offs.</h1><p class="lead">Community Journeys show how a goal became a working homelab—including the decisions that failed along the way.</p><a class="button button-primary" href={withBase('/contribute?type=journey')}>Share your journey</a></div></header>
+  <section class="journey-list"><div class="container cards">
+    {journeys.map((journey) => <article class="card">
+      <div class="card-top"><span>{journey.level}</span><strong>{journey.budget}</strong></div>
+      <div><h2>{journey.title}</h2><p>{journey.summary}</p></div>
+      <dl><div><WalletCards size={16}/><dt>Budget</dt><dd>{journey.budget}</dd></div><div><Cpu size={16}/><dt>Hardware</dt><dd>{journey.hardware}</dd></div><div><Gauge size={16}/><dt>Power</dt><dd>{journey.power}</dd></div></dl>
+      <a href={withBase(`/journeys/${journey.slug}`)}>Read the journey <ArrowRight size={16}/></a>
+    </article>)}
+  </div></section>
+  <style>
+    .journeys-hero{padding:104px 0;text-align:center;background:#f5f5f7}.journeys-hero .lead{max-width:780px}.journeys-hero .button{margin-top:32px}
+    .journey-list{padding:96px 0;background:#fff}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{min-height:540px;display:flex;flex-direction:column;padding:28px;border:1px solid #e0e0e0;border-radius:18px}.card-top{display:flex;justify-content:space-between;color:#6e6e73;font-size:13px}.card-top strong{padding:5px 9px;border-radius:999px;color:#0066cc;background:#eef6ff}.card h2{margin:66px 0 12px;font-family:"SF Pro Display",system-ui,sans-serif;font-size:32px;line-height:1.08;letter-spacing:-.04em}.card p{color:#6e6e73}.card dl{display:grid;gap:14px;margin:auto 0 30px}.card dl div{display:grid;grid-template-columns:22px 70px 1fr;gap:8px;align-items:start;padding-top:12px;border-top:1px solid #e5e5e7;font-size:13px}.card dt{color:#6e6e73}.card dd{margin:0;text-align:right}.card>a{display:inline-flex;align-items:center;gap:5px;align-self:flex-start}
+    @media(max-width:900px){.cards{grid-template-columns:1fr}.card{min-height:430px}}@media(max-width:640px){.journeys-hero{padding:68px 0}.journey-list{padding:64px 0}}
+  </style>
+</BaseLayout>

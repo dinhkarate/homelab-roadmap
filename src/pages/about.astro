@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="About" description="The mission, principles and governance direction behind Homelab Roadmap." subnavTitle="About the project">
+  <header class="about-hero"><div class="reading"><p class="eyebrow">Why this exists</p><h1 class="display">Knowledge that survives the chat scroll.</h1><p class="lead">Homelab communities contain years of hard-won experience. This project turns that experience into reviewed paths the next person can find, verify and improve.</p></div></header>
+  <article class="reading about-body">
+    <section><h2>Mission</h2><p>Help people build homelabs that are useful, secure enough for their declared risk, recoverable after failure and understandable by someone other than the original operator.</p></section>
+    <section><h2>Product principles</h2><ol><li><strong>Goal-first.</strong> Start from an outcome, not a shopping list.</li><li><strong>Vendor-neutral.</strong> Explain trade-offs and valid alternatives.</li><li><strong>Operate what you install.</strong> Recovery and observability are part of the project.</li><li><strong>First-hand knowledge.</strong> Publish constraints and failures, not only polished diagrams.</li><li><strong>Open review.</strong> Important changes happen in public issues and pull requests.</li></ol></section>
+    <section><h2>Governance direction</h2><p>The MVP begins founder-led with public decisions and domain review for security, networking, storage and recovery changes. As trusted contributors emerge, responsibility moves through contributor, reviewer and domain maintainer roles. A legal foundation is not required until the project needs independent asset ownership, contracts or significant funding.</p></section>
+    <section><h2>Licensing direction</h2><p>Application code is intended to use a permissive open-source license. Community-authored educational content is intended for CC BY-SA 4.0 so improvements remain attributable and reusable. Final license files will be committed before public contributions open.</p></section>
+  </article>
+  <style>.about-hero{padding:104px 0;text-align:center;background:#f5f5f7}.about-body{padding:76px 0 112px}.about-body section+section{margin-top:68px}.about-body h2{margin:0 0 20px;font-family:"SF Pro Display",system-ui,sans-serif;font-size:38px;line-height:1.1;letter-spacing:-.035em}.about-body p,.about-body li{font-size:19px;line-height:1.6}.about-body li+li{margin-top:13px}@media(max-width:640px){.about-hero{padding:68px 0}.about-body{padding:58px 0 76px}}</style>
+</BaseLayout>

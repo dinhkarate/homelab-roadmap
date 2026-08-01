@@ -1,0 +1,44 @@
+name: Add a resource
+description: Recommend a resource for a specific learning outcome.
+title: "[Resource]: "
+labels: [resource, needs-triage]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic ID
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Resource URL
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: What learning outcome does it support?
+      description: Explain why this is better than a generic related link.
+    validations:
+      required: true
+  - type: dropdown
+    id: ownership
+    attributes:
+      label: Relationship to the resource
+      options: [No relationship, I am the author, I work for the project or vendor, Sponsor or other financial relationship]
+    validations:
+      required: true
+  - type: textarea
+    id: disclosure
+    attributes:
+      label: Additional disclosure
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Checks
+      options:
+        - label: This is not an affiliate or shortened link.
+          required: true
+        - label: I tested that the resource is accessible and current.
+          required: true

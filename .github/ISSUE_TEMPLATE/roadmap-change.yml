@@ -1,0 +1,31 @@
+name: Propose a roadmap change
+description: Discuss adding, removing, reordering or changing dependencies between steps.
+title: "[Roadmap RFC]: "
+labels: [roadmap-rfc, discussion]
+body:
+  - type: textarea
+    id: reader_problem
+    attributes:
+      label: Reader problem
+      description: What incorrect decision or dead end does the current roadmap cause?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed graph change
+      description: Name affected nodes and prerequisites.
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Trade-offs and alternatives
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or first-hand experience
+    validations:
+      required: true

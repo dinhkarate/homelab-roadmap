@@ -1,0 +1,25 @@
+---
+import { ArrowLeft, Check, ExternalLink, Gauge, WalletCards, X } from 'lucide-react';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { journeys } from '../../data/journeys';
+import { withBase } from '../../utils/path';
+
+export function getStaticPaths() { return journeys.map((journey) => ({ params: { slug: journey.slug }, props: { journey } })); }
+const { journey } = Astro.props;
+---
+<BaseLayout title={journey.title} description={journey.summary} subnavTitle="Community Journey">
+  <header class="journey-hero"><div class="reading"><a class="back" href={withBase('/journeys')}><ArrowLeft size={16}/> All journeys</a><p class="eyebrow">{journey.level} · {journey.budget}</p><h1>{journey.title}</h1><p class="lead">{journey.summary}</p><p class="byline">Shared by <a href={withBase(journey.authorUrl)} rel="ugc noopener noreferrer">{journey.author}</a></p></div></header>
+  <section class="facts"><div class="reading fact-grid"><div><WalletCards size={20}/><span>Budget</span><strong>{journey.budget}</strong></div><div><Gauge size={20}/><span>Power</span><strong>{journey.power}</strong></div><div><span class="text-icon">HW</span><span>Hardware</span><strong>{journey.hardware}</strong></div></div></section>
+  <article class="reading journey-body">
+    <section><p class="eyebrow">The goal</p><h2>{journey.goal}</h2></section>
+    <section><h2>Constraints</h2><ul class="plain-list">{journey.constraints.map((item) => <li>{item}</li>)}</ul></section>
+    <section><h2>The path</h2><ol class="timeline">{journey.path.map((item, i) => <li><span>{String(i+1).padStart(2,'0')}</span><p>{item}</p></li>)}</ol></section>
+    <section class="split"><div class="success"><h2>What worked</h2><ul>{journey.wins.map((item) => <li><Check size={17}/><span>{item}</span></li>)}</ul></div><div class="failure"><h2>What failed</h2><ul>{journey.failures.map((item) => <li><X size={17}/><span>{item}</span></li>)}</ul></div></section>
+    <section><h2>Lessons for the next person</h2><div class="lesson-list">{journey.lessons.map((item) => <blockquote>{item}</blockquote>)}</div></section>
+    <section class="share-cta"><h2>Your path will be different.</h2><p>Share the constraints, the failures and the measured lessons—not just a list of installed software.</p><a class="button button-primary" href={withBase('/contribute?type=journey')}>Submit a Community Journey <ExternalLink size={17}/></a></section>
+  </article>
+  <style>
+    .journey-hero{padding:92px 0 76px;text-align:center;background:#f5f5f7}.back{display:inline-flex;align-items:center;gap:5px;margin-bottom:52px;font-size:14px}.journey-hero h1{margin:0;font-family:"SF Pro Display",system-ui,sans-serif;font-size:clamp(42px,7vw,72px);line-height:1.02;letter-spacing:-.045em}.journey-hero .lead{font-size:24px}.byline{margin-top:24px;color:#6e6e73;font-size:14px}.facts{padding:32px 0;border-bottom:1px solid #e5e5e7}.fact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.fact-grid>div{display:grid;grid-template-columns:24px 1fr;align-items:center;gap:3px 10px}.fact-grid svg,.text-icon{grid-row:1/3;color:#0066cc}.text-icon{font-size:12px;font-weight:700}.fact-grid span{color:#6e6e73;font-size:12px}.fact-grid strong{font-size:14px}.journey-body{padding:64px 0 112px}.journey-body section+section{margin-top:80px}.journey-body h2{margin:0 0 24px;font-family:"SF Pro Display",system-ui,sans-serif;font-size:34px;line-height:1.12;letter-spacing:-.035em}.plain-list{display:flex;flex-wrap:wrap;gap:9px;margin:0;padding:0;list-style:none}.plain-list li{padding:10px 15px;border:1px solid #d2d2d7;border-radius:999px}.timeline{margin:0;padding:0;list-style:none}.timeline li{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:22px 0;border-top:1px solid #d2d2d7}.timeline li>span{color:#0066cc;font-weight:600}.timeline p{margin:0;font-size:20px}.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#d2d2d7}.split>div{padding:34px;background:#f5f5f7}.split ul{margin:0;padding:0;list-style:none}.split li{display:flex;gap:10px}.split li+li{margin-top:14px}.success svg{color:#248a3d}.failure svg{color:#c9342b}.lesson-list{display:grid;gap:1px;background:#d2d2d7}.lesson-list blockquote{margin:0;padding:30px;background:#fff;font-size:24px;line-height:1.4}.share-cta{padding:56px;border-radius:18px;text-align:center;background:#f5f5f7}.share-cta p{color:#6e6e73}.share-cta .button{margin-top:18px}
+    @media(max-width:640px){.journey-hero{padding:62px 0}.fact-grid,.split{grid-template-columns:1fr}.journey-body{padding-bottom:72px}.journey-body section+section{margin-top:58px}.share-cta{padding:38px 22px}}
+  </style>
+</BaseLayout>

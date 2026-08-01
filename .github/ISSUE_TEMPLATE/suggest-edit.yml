@@ -1,0 +1,41 @@
+name: Suggest an edit
+description: Correct stale, unclear, incomplete or unsafe roadmap guidance.
+title: "[Edit]: "
+labels: [content, needs-triage]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic ID or URL
+      placeholder: local-dns
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or unclear?
+      description: Include the risk to a reader if this remains unchanged.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Suggested change
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Primary documentation, a reproducible test or first-hand experience.
+    validations:
+      required: true
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Disclosure
+      options:
+        - label: I disclosed any relationship to linked projects or vendors.
+          required: true
+        - label: I verified AI-assisted technical claims before submitting.
+          required: true
