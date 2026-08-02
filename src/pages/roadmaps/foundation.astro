@@ -1,8 +1,9 @@
 ---
 import { ArrowDown, CircleCheck, MousePointerClick } from 'lucide-react';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import RoadmapExplorer from '../../components/RoadmapExplorer';
-import { phases, roadmapNodes } from '../../data/roadmap';
+import RoadmapGraph from '../../components/RoadmapGraph';
+import { roadmapNodes } from '../../data/roadmap';
+import { categoryLabels, graphBands, graphEdges, graphPositions } from '../../data/graph';
 import { basePath, withBase } from '../../utils/path';
 ---
 
@@ -19,7 +20,15 @@ import { basePath, withBase } from '../../utils/path';
       </div>
     </div>
   </header>
-  <RoadmapExplorer phases={phases} nodes={roadmapNodes} basePath={basePath} client:load />
+  <RoadmapGraph
+    nodes={roadmapNodes}
+    positions={graphPositions}
+    edges={graphEdges}
+    bands={graphBands}
+    categoryLabels={categoryLabels}
+    basePath={basePath}
+    client:load
+  />
   <style>
     .roadmap-hero { padding: 104px 0 96px; text-align: center; background: #f5f5f7; }
     .roadmap-hero .lead { max-width: 850px; }

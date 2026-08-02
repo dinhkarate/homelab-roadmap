@@ -39,7 +39,7 @@ npm run build
 
 ## Quyết định MVP
 
-- Desktop dùng roadmap dọc theo sáu phase; mobile dùng card/checklist phân tầng.
+- Desktop dùng canvas graph nhiều nhánh với connector và màu theo domain; mobile dùng card/checklist phân tầng.
 - Topic mở trong side drawer và có deep-link qua query parameter.
 - Progress lưu trong `localStorage`, hỗ trợ export/import JSON.
 - Contribution dùng GitHub Issue forms và Pull Request; chưa cần tài khoản riêng.
