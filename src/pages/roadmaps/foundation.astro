@@ -1,42 +1,45 @@
 ---
-import { ArrowDown, CircleCheck, MousePointerClick } from 'lucide-react';
+import { CircleCheck, MousePointerClick } from 'lucide-react';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import RoadmapGraph from '../../components/RoadmapGraph';
-import { roadmapNodes } from '../../data/roadmap';
-import { categoryLabels, graphBands, graphEdges, graphPositions } from '../../data/graph';
-import { basePath, withBase } from '../../utils/path';
+import CommunityPathCanvas from '../../components/CommunityPathCanvas';
+import { communityPaths, milestoneLabels, requiredMilestones } from '../../data/communityPaths';
+import { basePath } from '../../utils/path';
 ---
 
-<BaseLayout title="Homelab Foundation Roadmap" description="A goal-first roadmap to build, secure, recover and operate your first homelab." subnavTitle="Homelab Foundation">
+<BaseLayout title="Community Homelab Paths" description="Explore one real homelab journey at a time on a focusable community canvas." subnavTitle="Community Paths">
   <header class="roadmap-hero">
-    <div class="container">
-      <p class="eyebrow">The canonical starting path</p>
-      <h1 class="display">From first host<br />to confident operator.</h1>
-      <p class="lead">Follow the dependency path, choose tools by trade-off and prove each milestone with a concrete definition of done.</p>
+    <div class="container roadmap-hero-inner">
+      <div>
+        <p class="eyebrow">One canvas. Many real paths.</p>
+        <h1>Community homelab paths</h1>
+        <p>Focus on one person’s route through hardware, network, power, recovery and operations.</p>
+      </div>
       <div class="roadmap-intro-actions">
-        <a class="button button-primary" href={withBase('/roadmaps/foundation#intent')}>Begin with intent <ArrowDown size={18} aria-hidden="true" /></a>
-        <span><MousePointerClick size={17} aria-hidden="true" /> Open a step for context</span>
-        <span><CircleCheck size={17} aria-hidden="true" /> Check it off when verified</span>
+        <span><MousePointerClick size={17} aria-hidden="true" /> Drag to explore</span>
+        <span><CircleCheck size={17} aria-hidden="true" /> Verify milestones</span>
       </div>
     </div>
   </header>
-  <RoadmapGraph
-    nodes={roadmapNodes}
-    positions={graphPositions}
-    edges={graphEdges}
-    bands={graphBands}
-    categoryLabels={categoryLabels}
+  <CommunityPathCanvas
+    paths={communityPaths}
+    requiredMilestones={requiredMilestones}
+    milestoneLabels={milestoneLabels}
     basePath={basePath}
     client:load
   />
   <style>
-    .roadmap-hero { padding: 104px 0 96px; text-align: center; background: #f5f5f7; }
-    .roadmap-hero .lead { max-width: 850px; }
-    .roadmap-intro-actions { margin-top: 34px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 20px; color: #6e6e73; font-size: 14px; }
-    .roadmap-intro-actions > span { display: inline-flex; align-items: center; gap: 6px; }
-    @media (max-width: 640px) {
-      .roadmap-hero { padding: 68px 0 60px; }
-      .roadmap-intro-actions { flex-direction: column; }
+    .roadmap-hero { padding: 32px 0; background: #f5f5f7; border-bottom: 1px solid #e0e0e0; }
+    .roadmap-hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+    .roadmap-hero .eyebrow { margin-bottom: 5px; }
+    .roadmap-hero h1 { margin: 0; font-family: "SF Pro Display", system-ui, sans-serif; font-size: clamp(28px, 3vw, 40px); line-height: 1.08; letter-spacing: -.04em; }
+    .roadmap-hero p:not(.eyebrow) { margin: 8px 0 0; color: #6e6e73; }
+    .roadmap-intro-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; color: #6e6e73; font-size: 13px; }
+    .roadmap-intro-actions > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    @media (max-width: 700px) {
+      .roadmap-hero { padding: 22px 0; }
+      .roadmap-hero-inner { align-items: flex-start; flex-direction: column; gap: 16px; }
+      .roadmap-hero p:not(.eyebrow) { font-size: 14px; }
+      .roadmap-intro-actions { gap: 12px; }
     }
   </style>
 </BaseLayout>

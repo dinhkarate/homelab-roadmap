@@ -21,16 +21,42 @@ body:
       label: Budget, hardware, power, noise, space and network constraints
     validations:
       required: true
-  - type: textarea
-    id: path
+  - type: markdown
     attributes:
-      label: Steps taken, in order
+      value: |
+        ## Shared milestones
+        Every publishable path must explain the same operating questions. Tool choices may differ.
+  - type: textarea
+    id: milestones
+    attributes:
+      label: Goal, budget/power, hardware, network, platform and storage
+      description: Explain the actual choice and evidence for each milestone.
+      placeholder: |
+        Goal:
+        Budget and power:
+        Hardware:
+        Network:
+        Platform:
+        Storage:
     validations:
       required: true
   - type: textarea
-    id: recovery
+    id: operation_milestones
     attributes:
-      label: Backup, restore and security approach
+      label: Services, access/security, backup/recovery and operations
+      description: Explain how the lab becomes useful, controlled, recoverable and observable.
+      placeholder: |
+        Services:
+        Access and security:
+        Backup and recovery:
+        Operations:
+    validations:
+      required: true
+  - type: textarea
+    id: path
+    attributes:
+      label: Optional automation and next steps
+      description: Include only complexity that was earned by a measured need.
     validations:
       required: true
   - type: textarea

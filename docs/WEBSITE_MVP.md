@@ -49,13 +49,14 @@ Landing page
 
 Trong MVP chỉ cần làm nổi bật Homelab Foundation. Các roadmap tương lai có thể hiển thị dưới trạng thái planned để giải thích hướng phát triển nhưng không nên tạo trang rỗng hàng loạt.
 
-### 4.3 Homelab Foundation Roadmap
+### 4.3 Community Path Canvas
 
-- Graph view cho desktop.
-- List hoặc tree view cho mobile.
-- Phân biệt Core, Choice, Optional, Project, Validation, Warning và Advanced.
-- Filter theo loại node hoặc mục tiêu nếu không làm graph trở nên khó hiểu.
-- Hiển thị tiến độ.
+- Chỉ render một hành trình của một contributor tại một thời điểm.
+- Canvas pan/zoom lớn cho desktop và mobile.
+- Nút Focus path tự fit toàn bộ hành trình vào viewport.
+- Nút Random path chuyển sang một hành trình cộng đồng khác.
+- Mỗi path phải đi qua các milestone chung: goal, budget/power, hardware, network, platform, storage, services, access/security, backup/recovery và operations.
+- Hiển thị tiến độ riêng cho từng path.
 
 ### 4.4 Topic detail
 
@@ -99,7 +100,7 @@ Mỗi topic cần có:
 
 ### Bắt buộc
 
-- Render roadmap từ dữ liệu có schema.
+- Render Community Path từ dữ liệu có schema.
 - Responsive desktop/mobile.
 - Topic detail.
 - Local progress tracking.
@@ -163,9 +164,7 @@ Chi phí, điện năng, rủi ro và alternatives có thể là trường tùy 
 
 ## 8. Câu hỏi thiết kế cần giải quyết trước khi code
 
-- Graph sẽ kéo theo chiều dọc hay chiều ngang?
-- Một node mở side panel, modal hay trang riêng?
-- Mobile dùng tree view hay checklist phân section?
-- Tiến độ được đánh dấu theo node hay theo project milestone?
-- Community Journey là một roadmap graph riêng hay bài viết có timeline?
-- Làm thế nào để biểu diễn nhiều lựa chọn mà không khiến người mới nghĩ phải học tất cả?
+- Chuẩn validation nào quyết định một Community Path đủ điều kiện publish?
+- Path dài hơn canvas chuẩn sẽ dùng layout tự động hay contributor cung cấp tọa độ?
+- Random path có ưu tiên path đã verify, locale hoặc mục tiêu của người xem không?
+- Khi số lượng path lớn, selector sẽ chuyển thành search/filter như thế nào?

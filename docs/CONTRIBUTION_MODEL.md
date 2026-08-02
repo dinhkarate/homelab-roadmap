@@ -47,23 +47,24 @@ Loại thay đổi này cần Issue/RFC trước Pull Request vì ảnh hưởng
 
 ### 2.4 Submit a Community Journey
 
-Contributor chia sẻ roadmap thực tế của mình theo template:
+Contributor chia sẻ roadmap thực tế của mình dưới dạng Community Path. Mỗi path được phép chọn công nghệ và topology riêng nhưng bắt buộc giải thích đủ các milestone chung:
 
-- mục tiêu;
-- kỹ năng ban đầu;
-- ngân sách;
-- phần cứng;
-- network constraints, bao gồm CGNAT nếu có;
-- stack đã chọn và lý do;
-- thứ tự triển khai;
-- chi phí và điện năng nếu biết;
-- điều đã hoạt động;
-- điều đã thất bại;
-- backup và recovery;
-- security considerations;
-- bài học và lời khuyên;
+- mục tiêu và kỹ năng ban đầu;
+- ngân sách, điện năng, tiếng ồn và không gian;
+- phần cứng thực tế;
+- mạng, DNS, CGNAT và exposure boundary;
+- platform hoặc isolation model;
+- storage và dữ liệu không thể thay thế;
+- services tạo ra giá trị thực;
+- access, identity và security;
+- backup và restore drill;
+- monitoring, logs và cách vận hành;
+- automation hoặc next step nếu có nhu cầu thực tế;
+- điều đã hoạt động và điều đã thất bại;
 - website/blog/repository cá nhân;
 - disclosure.
+
+Path thiếu một milestone bắt buộc sẽ giữ ở trạng thái Draft thay vì được đánh dấu Verified.
 
 ### 2.5 Translation
 

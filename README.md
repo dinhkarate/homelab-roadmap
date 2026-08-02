@@ -39,7 +39,7 @@ npm run build
 
 ## Quyết định MVP
 
-- Desktop dùng canvas graph nhiều nhánh với connector và màu theo domain; mobile dùng card/checklist phân tầng.
+- Website render một Community Path tại một thời điểm trên canvas pan/zoom; Focus path tự fit hành trình và Random path chuyển sang contributor khác.
 - Topic mở trong side drawer và có deep-link qua query parameter.
 - Progress lưu trong `localStorage`, hỗ trợ export/import JSON.
 - Contribution dùng GitHub Issue forms và Pull Request; chưa cần tài khoản riêng.
