@@ -39,7 +39,8 @@ npm run build
 
 ## Quyết định MVP
 
-- Website render một Community Path tại một thời điểm trên canvas pan/zoom; Focus path tự fit hành trình và Random path chuyển sang contributor khác.
+- Landing page dùng marketing layout; route Community Paths dùng workspace layout riêng, không có marketing hero/footer.
+- Workspace render một Community Path tại một thời điểm trên canvas pan/zoom; Focus path tự căn hành trình và Random path chuyển sang contributor khác.
 - Topic mở trong side drawer và có deep-link qua query parameter.
 - Progress lưu trong `localStorage`, hỗ trợ export/import JSON.
 - Contribution dùng GitHub Issue forms và Pull Request; chưa cần tài khoản riêng.

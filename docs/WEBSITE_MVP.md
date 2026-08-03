@@ -51,6 +51,9 @@ Trong MVP chỉ cần làm nổi bật Homelab Foundation. Các roadmap tương 
 
 ### 4.3 Community Path Canvas
 
+- Dùng app workspace layout riêng; không hiển thị marketing navigation, hero hoặc footer của landing page.
+- Desktop có sidebar chọn path và theo dõi milestone; mobile dùng path switcher ngang gọn.
+- Canvas lấp đầy toàn bộ không gian còn lại trong viewport.
 - Chỉ render một hành trình của một contributor tại một thời điểm.
 - Canvas pan/zoom lớn cho desktop và mobile.
 - Nút Focus path tự fit toàn bộ hành trình vào viewport.
